@@ -2,15 +2,35 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Project from '@/models/Project';
 
-export async function GET() {
+export async function GET(request) {
   try {
     await connectDB();
     
-    const projects = await Project.find({})
-      .sort({ createdAt: -1 });
-
-    return NextResponse.json(projects);
-
+    // Parse query parameters for pagination and filtering
+    const { searchParams } = new URL(request.url);
+    const limit = parseInt(searchParams.get('limit') || '100');
+    const skip = parseInt(searchParams.get('skip') || '0');
+    const featured = searchParams.get('featured');
+    
+    // Build query
+    const query = {};
+    if (featured === 'true') {
+      query.featured = true;
+    }
+    
+    // Fetch projects with pagination
+    const projects = await Project.find(query)
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .skip(skip)
+      .lean() // Use lean() for better performance - returns plain JS objects
+      .exec();
+    
+    // Set cache headers
+    const response = NextResponse.json(projects);
+    response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    
+    return response;
   } catch (error) {
     console.error('Error fetching projects:', error);
     return NextResponse.json({ 

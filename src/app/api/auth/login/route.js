@@ -8,8 +8,22 @@ const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 
 export async function POST(request) {
   try {
+    // Only log in development
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Login attempt - Connecting to database...');
+    }
+    
     await connectDB();
+    
+    if (process.env.NODE_ENV === 'development') {
+      console.log('Database connected successfully');
+    }
+    
     const { username, password } = await request.json();
+    
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`Login attempt for username: ${username}`);
+    }
 
     if (!username || !password) {
       return NextResponse.json(
@@ -18,16 +32,38 @@ export async function POST(request) {
       );
     }
 
-    const user = await AdminUser.findOne({ username, active: true });
+    // Check if user exists
+    const user = await AdminUser.findOne({ username }).lean();
     if (!user) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error(`Login failed: User '${username}' not found`);
+      }
       return NextResponse.json(
         { error: 'Invalid credentials' },
+        { status: 401 }
+      );
+    }
+    
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`User found: ${user.username}, Active: ${user.active}`);
+    }
+
+    // Check if user is active
+    if (!user.active) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error(`Login failed: User '${username}' is not active`);
+      }
+      return NextResponse.json(
+        { error: 'Account is inactive. Please contact administrator.' },
         { status: 401 }
       );
     }
 
     const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
     if (!isPasswordValid) {
+      if (process.env.NODE_ENV === 'development') {
+        console.error(`Login failed: Invalid password for user '${username}'`);
+      }
       return NextResponse.json(
         { error: 'Invalid credentials' },
         { status: 401 }
@@ -64,6 +100,9 @@ export async function POST(request) {
 
     return response;
   } catch (error) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Login error:', error);
+    }
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

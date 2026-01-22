@@ -34,12 +34,24 @@ export async function GET(request) {
   try {
     await connectDB();
     
+    // Parse query parameters for pagination
+    const { searchParams } = new URL(request.url);
+    const limit = parseInt(searchParams.get('limit') || '50');
+    const skip = parseInt(searchParams.get('skip') || '0');
+    
+    // Fetch inquiries with pagination
     const inquiries = await Inquiry.find({})
       .sort({ createdAt: -1 })
-      .limit(100);
-
-    return NextResponse.json(inquiries);
-
+      .limit(limit)
+      .skip(skip)
+      .lean() // Use lean() for better performance
+      .exec();
+    
+    // Set cache headers (shorter cache for dynamic data)
+    const response = NextResponse.json(inquiries);
+    response.headers.set('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+    
+    return response;
   } catch (error) {
     console.error('Error fetching inquiries:', error);
     return NextResponse.json({ 

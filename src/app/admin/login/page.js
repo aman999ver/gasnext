@@ -39,11 +39,11 @@ export default function AdminLogin() {
 
       if (response.ok) {
         const data = await response.json();
-        localStorage.setItem('adminToken', data.token);
+        // Token is set as httpOnly cookie, no need to store in localStorage
         router.push('/admin/dashboard');
       } else {
         const errorData = await response.json();
-        setError(errorData.message || 'Login failed');
+        setError(errorData.error || errorData.message || 'Login failed');
       }
     } catch (error) {
       setError('Network error. Please try again.');

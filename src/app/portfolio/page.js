@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { 
   ExternalLink, 
   Globe, 
@@ -33,7 +34,7 @@ const PortfolioPage = () => {
     fetchProjects();
   }, []);
 
-  const fetchProjects = async () => {
+  const fetchProjects = useCallback(async () => {
     try {
       const response = await fetch('/api/projects');
       if (response.ok) {
@@ -45,14 +46,16 @@ const PortfolioPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const filteredProjects = projects.filter(project => {
-    const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
-    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         project.description.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredProjects = useMemo(() => {
+    return projects.filter(project => {
+      const matchesCategory = selectedCategory === 'all' || project.category === selectedCategory;
+      const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                           project.description.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
+  }, [projects, selectedCategory, searchTerm]);
 
   const truncateDescription = (description, maxLength = 150) => {
     if (description.length <= maxLength) return description;
@@ -157,10 +160,13 @@ const PortfolioPage = () => {
                      <div className="relative h-64 bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 overflow-hidden">
                        {project.imageUrl ? (
                          <>
-                           <img 
-                             src={project.imageUrl} 
-                             alt={project.title}
-                             className="w-full h-full object-contain bg-gray-50 dark:bg-gray-700"
+                           <Image
+                             src={project.imageUrl}
+                             alt={`${project.title} - ${project.category} project by Genius Apps Solutions`}
+                             fill
+                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                             className="object-contain bg-gray-50 dark:bg-gray-700"
+                             loading="lazy"
                              onError={(e) => {
                                e.target.style.display = 'none';
                                e.target.nextSibling.style.display = 'flex';
@@ -393,10 +399,13 @@ const PortfolioPage = () => {
                <div className="mb-6">
                  {selectedProject.imageUrl ? (
                    <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
-                     <img 
-                       src={selectedProject.imageUrl} 
-                       alt={selectedProject.title}
+                     <Image
+                       src={selectedProject.imageUrl}
+                       alt={`${selectedProject.title} - Detailed view of ${selectedProject.category} project`}
+                       width={800}
+                       height={600}
                        className="w-full h-auto max-h-96 object-contain rounded-lg mx-auto"
+                       loading="lazy"
                        onError={(e) => {
                          e.target.style.display = 'none';
                          e.target.nextSibling.style.display = 'flex';

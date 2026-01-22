@@ -1,15 +1,16 @@
 'use client';
 
+import { memo, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
 
-const Footer = () => {
+const Footer = memo(() => {
   const currentYear = new Date().getFullYear();
 
-  const scrollToTop = () => {
+  const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   return (
     <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white relative overflow-hidden">
@@ -24,7 +25,7 @@ const Footer = () => {
               <div className="w-12 h-12 relative overflow-hidden rounded-2xl shadow-lg">
                 <Image
                   src="/logo.png"
-                  alt="Genius Apps Solutions Logo"
+                  alt="Genius Apps Solutions - Professional Software Development Company"
                   fill
                   className="object-contain"
                 />
@@ -40,7 +41,7 @@ const Footer = () => {
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
               We create innovative digital solutions that transform businesses and drive growth in the digital age. 
-              From web development to mobile apps, we bring your ideas to life.
+              From web development to mobile apps, we bring your ideas to life with cutting-edge technology and creative excellence.
             </p>
             {/* Social Media Links */}
             <div className="flex space-x-4">
@@ -186,15 +187,23 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-gray-800 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              © {currentYear} Genius Apps Solutions. All rights reserved.
-            </p>
-            <div className="flex space-x-6 text-sm">
+            <div className="text-center md:text-left">
+              <p className="text-gray-400 text-sm">
+                © {currentYear} Genius Apps Solutions. All rights reserved.
+              </p>
+              <p className="text-gray-500 text-xs mt-1">
+                Registered in Nepal | VAT No: [Your VAT Number]
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm">
               <Link href="/privacy" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
                 Privacy Policy
               </Link>
               <Link href="/terms" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
                 Terms of Service
+              </Link>
+              <Link href="/sitemap.xml" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
+                Sitemap
               </Link>
             </div>
           </div>
@@ -211,6 +220,8 @@ const Footer = () => {
       </button>
     </footer>
   );
-};
+});
+
+Footer.displayName = 'Footer';
 
 export default Footer;

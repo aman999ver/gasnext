@@ -1,11 +1,12 @@
 'use client';
 
+import { memo, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Code, Smartphone, Cpu, Users, CheckCircle, Star } from 'lucide-react';
 
-export default function Home() {
-  const services = [
+function Home() {
+  const services = useMemo(() => [
     {
       icon: Code,
       title: 'Web Development',
@@ -30,16 +31,16 @@ export default function Home() {
       description: 'Strategic technology consulting to help your business grow and innovate.',
       features: ['Technology Strategy', 'Digital Transformation', 'Process Optimization', 'Team Training']
     }
-  ];
+  ], []);
 
-  const stats = [
+  const stats = useMemo(() => [
     { number: '150+', label: 'Projects Completed' },
     { number: '50+', label: 'Happy Clients' },
     { number: '5+', label: 'Years Experience' },
     { number: '24/7', label: 'Support Available' }
-  ];
+  ], []);
 
-  const testimonials = [
+  const testimonials = useMemo(() => [
     {
       name: 'Sarah Johnson',
       role: 'CEO, TechStart Inc.',
@@ -52,12 +53,12 @@ export default function Home() {
       content: 'Working with Genius Apps was a game-changer. They built our mobile app in record time and exceeded all our expectations.',
       rating: 5
     }
-  ];
+  ], []);
 
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen" itemScope itemType="https://schema.org/WebPage">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900" itemScope itemType="https://schema.org/WebPageElement">
         <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
@@ -66,13 +67,13 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="space-y-8"
           >
-            <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white leading-tight" itemProp="headline">
               We Build
               <span className="block bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
                 Digital Dreams
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed" itemProp="description">
               Transform your business with cutting-edge web development, mobile apps, and innovative software solutions. 
               We turn your ideas into powerful digital experiences.
             </p>
@@ -112,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-white dark:bg-gray-900">
+      <section className="py-20 bg-white dark:bg-gray-900" itemScope itemType="https://schema.org/Service">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -121,10 +122,10 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6" itemProp="name">
               Our Services
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
               We offer comprehensive digital solutions to help your business thrive in the digital age
             </p>
           </motion.div>
@@ -142,10 +143,10 @@ export default function Home() {
                 <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   <service.icon className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3" itemProp="name">
                   {service.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed" itemProp="description">
                   {service.description}
                 </p>
                 <ul className="space-y-2">
@@ -163,7 +164,7 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-blue-800">
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-blue-800" itemScope itemType="https://schema.org/Organization">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {stats.map((stat, index) => (
@@ -188,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-800">
+      <section className="py-20 bg-gray-50 dark:bg-gray-800" itemScope itemType="https://schema.org/Review">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -220,14 +221,14 @@ export default function Home() {
                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
                   ))}
                 </div>
-                <p className="text-gray-600 dark:text-gray-300 mb-6 text-lg leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-300 mb-6 text-lg leading-relaxed" itemProp="reviewBody">
                   "{testimonial.content}"
                 </p>
-                <div>
-                  <div className="font-semibold text-gray-900 dark:text-white">
+                <div itemScope itemType="https://schema.org/Person">
+                  <div className="font-semibold text-gray-900 dark:text-white" itemProp="name">
                     {testimonial.name}
                   </div>
-                  <div className="text-blue-600 dark:text-blue-400 text-sm">
+                  <div className="text-blue-600 dark:text-blue-400 text-sm" itemProp="jobTitle">
                     {testimonial.role}
                   </div>
                 </div>
@@ -238,7 +239,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white dark:bg-gray-900">
+      <section className="py-20 bg-white dark:bg-gray-900" itemScope itemType="https://schema.org/WebPageElement">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -271,6 +272,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
+
+export default memo(Home);

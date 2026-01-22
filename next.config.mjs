@@ -2,17 +2,28 @@ import path from 'path';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Disable all experimental features
+  // Performance optimizations
+  compress: true,
+  poweredByHeader: false,
+  
+  // Image optimization
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 60,
+    dangerouslyAllowSVG: true,
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+  },
+  
+  // Experimental features for performance
   experimental: {
-    esmExternals: false,
-    webpackBuildWorker: false,
+    optimizeCss: true,
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
   
   webpack: (config, { isServer, dev }) => {
-    // Completely disable webpack cache for development
-    if (dev) {
-      config.cache = false;
-    }
+    // Next.js handles webpack caching automatically, don't override it
     
     // Fix for Windows path issues with spaces
     config.resolve.fallback = {
@@ -37,7 +48,7 @@ const nextConfig = {
       };
     }
     
-    // Ensure CSS processing works correctly
+    // Optimize CSS processing
     config.module.rules.forEach((rule) => {
       if (rule.oneOf) {
         rule.oneOf.forEach((oneOfRule) => {
@@ -48,13 +59,13 @@ const nextConfig = {
                   ...useItem.options,
                   importLoaders: 1,
                   modules: false,
-                  sourceMap: false,
+                  sourceMap: dev, // Only enable source maps in dev
                 };
               }
               if (useItem.loader && useItem.loader.includes('postcss-loader')) {
                 useItem.options = {
                   ...useItem.options,
-                  sourceMap: false,
+                  sourceMap: dev,
                 };
               }
             });
@@ -66,10 +77,55 @@ const nextConfig = {
     return config;
   },
   
-  // Disable webpack 5 persistent caching
+  // Optimize on-demand entries
   onDemandEntries: {
-    maxInactiveAge: 25 * 1000,
-    pagesBufferLength: 2,
+    maxInactiveAge: 60 * 1000, // Increased for better caching
+    pagesBufferLength: 5, // Increased buffer
+  },
+  
+  // Headers for performance
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-DNS-Prefetch-Control',
+            value: 'on'
+          },
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN'
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'origin-when-cross-origin'
+          },
+        ],
+      },
+      {
+        source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/:all*(css|js)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+    ];
   },
 };
 

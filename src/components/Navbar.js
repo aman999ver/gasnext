@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo, memo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 
-const Navbar = () => {
+const Navbar = memo(() => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,10 +44,8 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = useCallback(() => {
     const newTheme = isDark ? 'light' : 'dark';
-    
-    console.log('Toggling theme from', isDark ? 'dark' : 'light', 'to', newTheme);
     
     // Update localStorage first
     localStorage.setItem('theme', newTheme);
@@ -61,22 +59,20 @@ const Navbar = () => {
     
     // Update state
     setIsDark(newTheme === 'dark');
-    
-    console.log('Theme toggled successfully. Current state:', newTheme === 'dark');
-  };
+  }, [isDark]);
 
-  const navItems = [
+  const navItems = useMemo(() => [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Contact', href: '/contact' },
-  ];
+  ], []);
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-500 ${
       scrolled 
-        ? 'bg-white/95 backdrop-blur-xl shadow-2xl border-b border-gray-200/50 dark:bg-gray-900/95 dark:border-gray-700/50' 
+        ? 'bg-white/95 backdrop-blur-xl shadow-2xl dark:bg-gray-900/95' 
         : 'bg-transparent'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,7 +82,7 @@ const Navbar = () => {
             <div className="w-12 h-12 relative overflow-hidden rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300">
               <Image
                 src="/logo.png"
-                alt="Genius Apps Solutions Logo"
+                alt="Genius Apps Solutions - Leading Web and Mobile App Development Company"
                 fill
                 className="object-contain group-hover:scale-110 transition-transform duration-300"
                 priority
@@ -177,6 +173,8 @@ const Navbar = () => {
       </AnimatePresence>
     </nav>
   );
-};
+});
+
+Navbar.displayName = 'Navbar';
 
 export default Navbar;

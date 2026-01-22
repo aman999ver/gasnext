@@ -33,6 +33,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
   background-color: #ffffff;
   color: #111827;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+/* Improved typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Better focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
 }
 
 /* Dark mode support */
@@ -329,4 +358,130 @@ body {
 
 .hover\:shadow-blue-500\/25:hover {
   box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+}
+
+/* Professional spacing improvements */
+section {
+  scroll-margin-top: 5rem;
+}
+
+/* Better image loading */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Improved button styles */
+button, a[role="button"] {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Better form inputs */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Better selection colors */
+::selection {
+  background-color: rgba(37, 99, 235, 0.2);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Performance optimizations */
+* {
+  will-change: auto;
+}
+
+/* Optimize animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* GPU acceleration for transforms */
+.transform,
+.transition-transform {
+  will-change: transform;
+}
+
+/* Optimize images */
+img {
+  content-visibility: auto;
+}
+
+/* Optimize fonts */
+@font-face {
+  font-display: swap;
+}
+
+/* Content visibility for better rendering */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* Optimize scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Reduce layout shifts */
+img, video {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* Optimize backdrop filters */
+.backdrop-blur-xl {
+  will-change: backdrop-filter;
+}
+
+/* Optimize transforms */
+[class*="hover:scale"],
+[class*="hover:translate"],
+[class*="transform"] {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
 }

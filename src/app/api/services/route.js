@@ -6,11 +6,17 @@ export async function GET() {
   try {
     await connectDB();
     
-    const services = await Service.find({})
-      .sort({ createdAt: -1 });
-
-    return NextResponse.json(services);
-
+    // Fetch active services with lean() for better performance
+    const services = await Service.find({ active: true })
+      .sort({ createdAt: -1 })
+      .lean() // Use lean() for better performance
+      .exec();
+    
+    // Set cache headers (services don't change often)
+    const response = NextResponse.json(services);
+    response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+    
+    return response;
   } catch (error) {
     console.error('Error fetching services:', error);
     return NextResponse.json({ 

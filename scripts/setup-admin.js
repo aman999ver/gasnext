@@ -13,10 +13,12 @@ async function setupAdmin() {
     console.log('Connected to MongoDB successfully!');
 
     // Check if admin user already exists
-    const existingAdmin = await AdminUser.findOne({ username: 'admin' });
+    const existingAdmin = await AdminUser.findOne({ username: 'genius' });
     
     if (existingAdmin) {
-      console.log('Admin user already exists. Skipping creation.');
+      console.log('Admin user "genius" already exists. Skipping creation.');
+      console.log('To check user status, run: node scripts/check-admin.js');
+      console.log('To reset password, run: node scripts/reset-admin-password.js');
       return;
     }
 
@@ -33,8 +35,8 @@ async function setupAdmin() {
 
     await adminUser.save();
     console.log('Admin user created successfully!');
-    console.log('Username: admin');
-    console.log('Password: admin123');
+    console.log('Username: genius');
+    console.log('Password: genius@2580');
     console.log('⚠️  IMPORTANT: Change these credentials in production!');
 
   } catch (error) {
